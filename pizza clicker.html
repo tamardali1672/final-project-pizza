@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>פיצה</title>
+<link rel="stylesheet" href="styles/pizzaclickerstyle.css">
+</head>
+<body>
+<a href="index.html" class="back-arrow" title="חזרה לתפריט">🏠</a>
+<div id="dev-toggle" onclick="toggleDevMode()">Dev OFF</div>
+
+<h1>פיצות: <span id="score">0</span></h1>
+<h2>p/s: <span id="pps">0</span></h2>
+
+<div id="pizza-container">
+    <img id="pizza" src="images/pizza.png" onclick="clickPizza()">
+
+    <img class="topping olives" src="images/olives.png">
+    <img class="topping corn" src="images/corn.png">
+    <img class="topping onion" src="images/onion.png">
+
+    <img id="noya" src="images/noya.png">
+
+    <!-- הוספת 67 כאן -->
+    <img id="bonus67" src="images/67.png">
+</div>
+
+<br>
+
+<button onclick="buyOlives()">זיתים (+1) — 50</button>
+<button onclick="buyCorn()">תירס (+3) — 100</button>
+<button onclick="buyOnion()">בצל (+5) — 200</button>
+<button onclick="buyNoya()">נויה (+10) — 1000</button>
+<button onclick="buy67()">67 (+50) — 10000</button>
+
+<script>
+let score = 0;
+let pps = 0;
+let devMode = false;
+
+let olivesShown = false;
+let cornShown = false;
+let onionShown = false;
+let noyaShown = false;
+let bonus67Shown = false;
+
+const scoreEl = document.getElementById("score");
+const ppsEl = document.getElementById("pps");
+const devToggle = document.getElementById("dev-toggle");
+
+function toggleDevMode() {
+    devMode = !devMode;
+    devToggle.textContent = devMode ? "Dev ON" : "Dev OFF";
+    devToggle.classList.toggle("active", devMode);
+}
+
+function clickPizza() {
+    score += devMode ? 100 : 1;
+    updateUI();
+}
+
+setInterval(() => {
+    score += pps;
+    updateUI();
+}, 1000);
+
+function showGroup(className) {
+    document.querySelectorAll("." + className).forEach(el => {
+        el.style.display = "block";
+    });
+}
+
+function updateUI() {
+    scoreEl.textContent = score;
+    ppsEl.textContent = pps;
+}
+
+function buyOlives() {
+    if (score >= 50 || devMode) {
+        if (!devMode) score -= 50;
+        pps += 1;
+        if (!olivesShown) { showGroup("olives"); olivesShown = true; }
+        updateUI();
+    }
+}
+
+function buyCorn() {
+    if (score >= 100 || devMode) {
+        if (!devMode) score -= 100;
+        pps += 3;
+        if (!cornShown) { showGroup("corn"); cornShown = true; }
+        updateUI();
+    }
+}
+
+function buyOnion() {
+    if (score >= 200 || devMode) {
+        if (!devMode) score -= 200;
+        pps += 5;
+        if (!onionShown) { showGroup("onion"); onionShown = true; }
+        updateUI();
+    }
+}
+
+function buyNoya() {
+    if (score >= 1000 || devMode) {
+        if (!devMode) score -= 1000;
+        pps += 10;
+        if (!noyaShown) {
+            const noya = document.getElementById("noya");
+             noya.style.display = "block";
+            noya.classList.add("noya-animate");
+            noyaShown = true;
+        }
+        updateUI();
+    }
+}
+
+/* קנייה והצגת 67 */
+function buy67() {
+    if (score >= 10000 || devMode) {
+        if (!devMode) score -= 10000;
+        pps += 50;
+        if (!bonus67Shown) {
+            const b67 = document.getElementById("bonus67");
+            b67.style.display = "block";
+            b67.classList.add("bonus67-animate");
+            bonus67Shown = true;
+        }
+        updateUI();
+    }
+}
+</script>
+
+</body>
+</html>

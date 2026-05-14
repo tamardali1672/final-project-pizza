@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בחר משחק - עולם הפיצה</title>
+    <style>
+        /* עיצוב הרקע והגדרות כלליות */
+        body {
+            background: radial-gradient(circle at center, #1c2833 0%, #000000 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* איזור הכותרת והאייקון */
+        .header-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.5));
+        }
+
+        h1 {
+            color: #f1c40f; /* צהוב בולט */
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        /* מיכל הכרטיסים */
+        .game-selection {
+            display: flex;
+            gap: 30px;
+        }
+
+        /* עיצוב כרטיס משחק */
+        .game-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 2px solid #34495e;
+            border-radius: 20px;
+            padding: 40px 20px;
+            width: 260px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* אפקט ריחוף על הכרטיס */
+        .game-card:hover {
+            border-color: #f1c40f;
+            background-color: rgba(241, 196, 15, 0.05);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(241, 196, 15, 0.1);
+        }
+
+        .game-name {
+            font-weight: bold;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .game-desc {
+            font-size: 1rem;
+            color: #95a5a6;
+            display: block;
+            line-height: 1.4;
+        }
+
+        /* הוספת אימוג'י קטן שמופיע בריחוף */
+        .game-card::after {
+            content: '🎮';
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .game-card:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <span class="main-icon">🕹️</span>
+        <h1>בחר משחק</h1>
+    </div>
+
+    <div class="game-selection">
+        <!-- כרטיס משחק 1 -->
+        <a href="run away game.html" class="game-card">
+            <span class="game-name">Run Away Game</span>
+            <span class="game-desc">ברח מהאויבים!</span>
+        </a>
+
+        <!-- כרטיס משחק 2 -->
+        <a href="pizza clicker.html" class="game-card">
+            <span class="game-name">Pizza Clicker</span>
+            <span class="game-desc">לחץ ושדרג את הפיצה!</span>
+        </a>
+    </div>
+
+</body>
+</html>
