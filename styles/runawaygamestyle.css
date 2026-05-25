@@ -1,0 +1,77 @@
+/* ======================= סגנון כללי ======================= */
+body {
+  margin:0;
+  overflow:hidden;
+  font-family: Arial;
+  background:#fff8e7;
+}
+
+/* ======================= אזור המשחק ======================= */
+#game {
+  width:80vw;
+  height:100vh;
+  position:relative;
+  float:left;
+  background:#fdf1d6;
+}
+
+/* ======================= הפיצה ======================= */
+#pizzaContainer {position:absolute; width:120px; height:120px;}
+#pizza {width:120px; height:120px;}
+
+/* ======================= תוספות ======================= */
+.topping {position:absolute; width:50px; height:50px;}
+.onPizza {position:absolute; pointer-events:none;}
+.onionOnPizza {width:80px; height:100px; left:20px; top:10px;}
+.olivesOnPizza, .cornOnPizza {width:80px; height:80px; left:20px; top:20px;}
+
+/* ======================= יעד ======================= */
+#goal {position:absolute; width:120px; height:120px; background:purple; right:40px; bottom:40px;}
+
+/* ======================= טקסט ======================= */
+#text {position:absolute; top:20px; left:20px; font-size:22px; font-weight:bold;}
+
+/* ======================= אויבים ======================= */
+.enemy {position:absolute; width:50px; height:50px; background:red; border-radius:50%;}
+
+/* ======================= תפריט צדדי מימין ======================= */
+#stageMenu {
+  width:20vw;
+  height:100vh;
+  background:#f0f0f0;
+  position:fixed;
+  top:0;
+  right:0;
+  padding:10px;
+  box-sizing:border-box;
+  overflow-y:auto;
+  transition: width 0.3s;
+  z-index:100;
+}
+#stageMenu h3 { text-align:center; margin-top:0; }
+#stageMenu button { width:100%; padding:10px; margin:5px 0; font-size:18px; cursor:pointer; border:none; color:white; font-weight:bold; }
+.stage-complete {background:green;}
+.stage-started {background:orange;}
+.stage-notdone {background:gray;}
+
+/* ======================= חץ הצגה/הסתרה ======================= */
+#toggleMenu {
+  position: fixed;
+  right:20vw;
+  top:10px;
+  width:30px;
+  height:30px;
+  background:black;
+  color:white;
+  text-align:center;
+  line-height:30px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:200;
+  border-radius:5px;
+  user-select:none;
+}
+
+/* מצב מוסתר */
+#stageMenu.collapsed { width:0; padding:0; overflow:hidden; }
+#stageMenu.collapsed button, #stageMenu.collapsed h3 { display:none; }

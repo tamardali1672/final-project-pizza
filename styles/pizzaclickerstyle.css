@@ -1,0 +1,134 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #fff3d4;
+}
+
+#pizza-container {
+    position: relative;
+    width: 500px;
+    margin: auto;
+}
+
+#pizza {
+    width: 100%;
+    cursor: pointer;
+}
+
+.topping {
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    width: 84%;
+    height: 84%;
+    border-radius: 50%;
+    display: none;
+    pointer-events: none;
+    z-index:1;
+}
+
+.onion {
+    z-index: 0;
+    width: 74%;
+    height: 74%;
+    top: 14%;
+    left: 13%;
+}
+
+.corn {
+    width: 74%;
+    height: 74%;
+    top: 14%;
+    left: 13%;
+}
+
+#noya {
+    position: absolute;
+    width: 300px;
+    top: -30px;
+    left: -30px;
+    display: none;
+    z-index: 10;
+}
+
+.noya-animate {
+    animation: noyaMove 1s ease-in-out infinite;
+}
+
+@keyframes noyaMove {
+    0% { top: -30px; }
+    50% { top: -55px; }
+    100% { top: -30px; }
+}
+
+/* 67 */
+#bonus67 {
+    position: absolute;
+    width: 100px;
+    bottom: -20px;
+    right: -20px;
+    display: none;
+    z-index: 9;
+}
+
+.bonus67-animate {
+    animation: bonus67Move 1s ease-in-out infinite;
+}
+
+@keyframes bonus67Move {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(-30px,-30px); }
+    100% { transform: translate(0,0); }
+}
+
+button {
+    font-size: 20px;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 12px;
+    border: 2px solid #c9a05c;
+    background: #ffe7b3;
+    cursor: pointer;
+}
+
+#dev-toggle {
+        padding: 10px;
+        background: #b5b5b5;
+        cursor: pointer;
+        display: inline-block;
+        margin: 10px;
+        border-radius: 5px;
+}
+
+#dev-toggle.active {
+    background: #4caf50;
+    color: white;
+    border-color: #2e7d32;
+}
+
+    .back-arrow {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background: rgba(241, 196, 15, 0.9);
+        color: #1a1a1a;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        text-decoration: none;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 5000;
+        transition: all 0.3s ease;
+        border: 2px solid white;
+    }
+
+    .back-arrow:hover {
+        transform: scale(1.1) rotate(-10deg);
+        background: #ffffff;
+        color: #f1c40f;
+    }
